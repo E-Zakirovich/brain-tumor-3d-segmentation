@@ -8,6 +8,14 @@ configurations that needed for whole project.
 
 from pathlib import Path
 
-MODEL_DIR = Path(__file__).resolve().parent      # the model/ folder
+MODEL_DIR = Path(__file__).resolve().parent   # the model/ folder
 
-dataset = str(MODEL_DIR / "dataset")
+class Configs:
+    dataset    = MODEL_DIR / "dataset"
+    raw        = dataset / "raw"
+    processed  = dataset / "processed"
+    train      = processed / "train"
+    validation = processed / "validation"
+    test       = processed / "test"
+
+get = Configs()
