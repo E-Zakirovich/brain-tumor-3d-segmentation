@@ -47,6 +47,9 @@ class Splitter:
         folder_names = self.shuffle_folders(self.method.get_folder_names(...)) # get folder names first
         total_data = len(folder_names) # get total number of patients
 
-        self.train_split(folder_names[ : total_data * get.train]) # train share
-        self.validation_split(folder_names[total_data * get.train : total_data - total_data * get.train]) # validation share
-        self.test_split(folder_names[total_data - total_data * get.train : ]) # test share
+        train_end = int(total_data * get.train)
+        val_end = train_end + int(total_data * get.validation)
+
+        self.train_split(folder_names[:train_end])
+        self.validation_split(folder_names[train_end:val_end])
+        self.test_split(folder_names[val_end:])
