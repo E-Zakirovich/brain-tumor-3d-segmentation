@@ -9,8 +9,12 @@ to make suitable for training
 
 # here I will load packages
 import numpy as np
+from model.methods import Methods
 
 class Encoder:
+
+    def __init__(self):
+        self.method = Methods()
 
     # with a help of this method, I can encode parquet files to normal version, we dont need to supply it with path, there is only 1 static path for actual data tbh
     def encode_parquet_file(self) -> None:
@@ -34,13 +38,9 @@ class Encoder:
         # store it to destination
         ...
 
-    # following method will help to get all names of each patient
-    def get_names(self, location : str) -> np.ndarray:
-        return np.ndarray 
-
     # this is seems like a main method, it will encode each patients data and it will store it to dataset folder
     def encode_all_patients(self) -> None:
-        patients : np.ndarray = self.get_names(...) # first i will get the names of all patients
+        patients : np.ndarray = self.method.get_folder_names(...) # first i will get the names of all patients
 
         for patient in patients: # with a help of loop, i can touch each patient one by one
             folder = self.create_folder(patient, ...) # it will create new folder for each patient one by one, the method will return set in order to make new destination for encoded data 
