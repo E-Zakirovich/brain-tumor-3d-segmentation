@@ -9,17 +9,14 @@ to make suitable for training
 
 # here I will load packages
 import numpy as np
+
 from model.methods import Methods
+import model.configs as get
 
 class Encoder:
 
     def __init__(self):
         self.method = Methods()
-
-    # with a help of this method, I can encode parquet files to normal version, we dont need to supply it with path, there is only 1 static path for actual data tbh
-    def encode_parquet_file(self) -> None:
-        # just encode parquet file, thats it. Nothing difficult
-        ...
 
     # following method will normalize the data and return normalized data
     def normalize_the_data(self, data : np.ndarray) -> np.ndarray:
