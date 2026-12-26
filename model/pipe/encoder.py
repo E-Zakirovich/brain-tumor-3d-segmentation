@@ -39,22 +39,10 @@ class Encoder:
         folder_name.mkdir(parents=True, exist_ok=True) # create that folder
 
     # it will encode patient data and sent it to required destination
-    def encode_patient(self, location : str, destination : str) -> None:
+    def encode_patient(self, location : str) -> np.ndarray:
         # read the file first, encide it and send it to normalization method
-        self.normalize_the_data(...) # i used other method to normalize it after encoding
-        # store it to destination
-        ...
+        return self.normalize_the_data(...) # and then return that data with a normalized value
 
     # this is seems like a main method, it will encode each patients data and it will store it to dataset folder
     def encode_all_patients(self) -> None:
-        patients : np.ndarray = self.method.get_folder_names(get.datasets_folder) # first i will get the names of all patients
-
-        # first create a special folder for processed data
-        self.create_folder(get.datasets_folder, "processed")
-
-        for patient in patients: # with a help of loop, i can touch each patient one by one
-            self.create_folder(get.datasets_folder + "/" + "processed", patient) # it will create new folder for each patient one by one, the method will return set in order to make new destination for encoded data 
-            file_names = self.method.get_file_names(get.datasets_folder + "/raw/" + patient)
-            for file in file_names:
-                self.encode_patient(get.datasets_folder + "/raw/" + patient + "/" + file)
-            
+        ...
