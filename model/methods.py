@@ -19,11 +19,14 @@ class Methods:
         ...
 
     # with a help of this method, I can get all folder names (only folder names, files are skipped)
-    def get_folder_names(self, destination : str) -> np.ndarray:
-        path = pathlib.Path(destination) # better change destination type to make comfort to Pathlib package
-        folder_names = [item.name for item in path.iterdir() if item.is_dir()] # geting names of folder names
+    def get_folder_names(self, location : str) -> np.ndarray:
+        path = pathlib.Path(location) # better change location type to make comfort to Pathlib package
+        folder_names = [item.name for item in path.iterdir() if item.is_dir()] # geting names of folder
         return np.array(folder_names) # return the result in numpy format
     
     # with a help of this method, I can get all file names (only file names, folder are skipped)
     def get_file_names(self, location : str) -> np.ndarray:
-        return np.ndarray
+        path = pathlib.Path(location) # better change destination type to make comfort to Pathlib package
+        folder_names = [item.name for item in path.iterdir() if item.is_file()] # geting names of files from destination folder
+        return np.array(folder_names) # return the result in numpy format
+    

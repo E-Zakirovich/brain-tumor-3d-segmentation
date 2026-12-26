@@ -17,7 +17,7 @@ import configs as get
 
 method = Methods()
 
-a = method.get_folder_names("/Users/macbook/brain-tumor-3d-segmentation/model")
+a = method.get_file_names("/Users/macbook/brain-tumor-3d-segmentation/model")
 
 for i in a:
     print(i)
