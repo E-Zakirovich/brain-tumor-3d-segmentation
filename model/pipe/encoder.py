@@ -40,31 +40,31 @@ class Encoder:
         folder_name.mkdir(parents=True, exist_ok=True) # create that folder
 
     # it will encode patient data and sent it to required destination
-    def encode_patient(self, location : str, file_names : np.ndarray) -> set:
-        # read the file first, encide it and send it to normalization method
-        image = {} # better create a set for images 
-        label = {
+    def encode_patient(self, location : str, file_names : np.ndarray) -> tuple:
+        # find each file by its ending, so the channel order is always t1n, t1c, t2w, t2f
+        files = {key : location + "/" + next(name for name in file_names if name.endswith("-" + key + ".nii.gz"))
+                 for key in ("t1n", "t1c", "t2w", "t2f", "seg")}
 
-        } # better create a set for labels
+        channels = []
+        for key in ("t1n", "t1c", "t2w", "t2f"):
+            data = nib.load(files[key]).get_fdata(dtype=np.float32) # get voxels, not the image object
+            channels.append(self.normalize_the_data(data.transpose(2, 0, 1))) # slice axis goes first
 
-        seg = [name for name in file_names if "seg" in name]
-        file_names.remove(seg[0])
-        file_names.sort()
+        images = np.stack(channels) # (4, 155, 240, 240)
 
+        # labels are classes, so they are not normalized
+        labels = np.asarray(nib.load(files["seg"]).dataobj).transpose(2, 0, 1).astype(np.uint8) # (155, 240, 240)
 
-        for channel in range(4):
-            slices = nib.load(location + "/" + file_names[channel])
-            image[f"{channel + 1}"] = self.normalize_the_data(slices)
-
-        label["labels"] = nib.load(location + "/" + seg[0])
-
-        data = {
-                    "images" : image,
-                    "label" : label
-                } # a set that holds data and label
-
-        return data # and then return that data with a normalized value
+        return images, labels
 
     # this is seems like a main method, it will encode each patients data and it will store it to dataset folder
     def encode_all_patients(self) -> None:
-        ...
+        patients : np.ndarray = self.method.get_folder_names(get.raw_folder) # first i will get the names of all patients
+
+        for patient in patients: # with a help of loop, i can touch each patient one by one
+            patient_folder = get.raw_folder + "/" + patient
+            images, labels = self.encode_patient(patient_folder, self.method.get_file_names(patient_folder))
+
+            self.create_folder(get.processed_folder, patient) # new folder for each patient, processed folder is created too
+            np.save(get.processed_folder + "/" + patient + "/images.npy", images)
+            np.save(get.processed_folder + "/" + patient + "/labels.npy", labels)
