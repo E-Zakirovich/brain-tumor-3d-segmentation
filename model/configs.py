@@ -10,9 +10,10 @@ that used in whole project.
 datasets_folder = "model/dataset"
 raw_folder = datasets_folder + "/raw/ASNR-MICCAI-BraTS2023-GLI-Challenge-TrainingData"
 processed_folder = datasets_folder + "/processed"
-train_path = ...
-validation_path = ...
-test_path = ...
+split_folder = datasets_folder + "/data"
+train_path = split_folder + "/train"
+validation_path = split_folder + "/val"
+test_path = split_folder + "/test"
 
 # split the dataset parameters
 train = 0.8
