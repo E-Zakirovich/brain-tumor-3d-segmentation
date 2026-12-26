@@ -7,6 +7,7 @@ into train, validation and test folders - 80/10/10 respectively.
 """
 
 # load all packages and classes right here
+import random
 import numpy as np
 
 from model.methods import Methods
@@ -20,7 +21,9 @@ class Splitter:
 
     # following method will help me to shuffle all folders with manual seed
     def shuffle_folders(self, folders : np.ndarray) -> np.ndarray:
-        return np.ndarray
+        names = sorted(str(folder) for folder in folders) # sort first, so the seed always gives the same result
+        random.Random(get.seed).shuffle(names)
+        return np.array(names)
 
     # this method will help me to move folder from a location to b destination
     def move(self, location : str, destination : str) -> None:
@@ -44,7 +47,7 @@ class Splitter:
     # following method will split the data to train validation and test according to 80/10/10
     def split(self) -> None:
 
-        folder_names = self.shuffle_folders(self.method.get_folder_names(...)) # get folder names first
+        folder_names = self.shuffle_folders(self.method.get_folder_names(get.processed_folder)) # get folder names first
         total_data = len(folder_names) # get total number of patients
 
         train_end = int(total_data * get.train)
