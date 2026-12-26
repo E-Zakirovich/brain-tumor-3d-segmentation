@@ -10,6 +10,7 @@ to make suitable for training
 # here I will load packages
 import numpy as np
 import pathlib
+import nibabel as nib
 
 from model.methods import Methods
 import model.configs as get
@@ -39,9 +40,30 @@ class Encoder:
         folder_name.mkdir(parents=True, exist_ok=True) # create that folder
 
     # it will encode patient data and sent it to required destination
-    def encode_patient(self, location : str) -> np.ndarray:
+    def encode_patient(self, location : str, file_names : np.ndarray) -> set:
         # read the file first, encide it and send it to normalization method
-        return self.normalize_the_data(...) # and then return that data with a normalized value
+        image = {} # better create a set for images 
+        label = {
+
+        } # better create a set for labels
+
+        seg = [name for name in file_names if "seg" in name]
+        file_names.remove(seg[0])
+        file_names.sort()
+
+
+        for channel in range(4):
+            slices = nib.load(location + "/" + file_names[channel])
+            image[f"{channel + 1}"] = self.normalize_the_data(slices)
+
+        label["labels"] = nib.load(location + "/" + seg[0])
+
+        data = {
+                    "images" : image,
+                    "label" : label
+                } # a set that holds data and label
+
+        return data # and then return that data with a normalized value
 
     # this is seems like a main method, it will encode each patients data and it will store it to dataset folder
     def encode_all_patients(self) -> None:
