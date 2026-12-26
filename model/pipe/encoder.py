@@ -24,9 +24,9 @@ class Encoder:
         return np.ndarray
 
     # following method will help me to create a folder for each patiend and each image itself
-    def create_folder(self, destination : str, name_proposal : str) -> set:
+    def create_folder(self, destination : str, name_proposal : str) -> None:
         # create a folder according to destination and name_proposal 
-        return set # return folder structure as set
+        ...
 
     # it will encode patient data and sent it to required destination
     def encode_patient(self, location : str, destination : str) -> None:
@@ -37,8 +37,14 @@ class Encoder:
 
     # this is seems like a main method, it will encode each patients data and it will store it to dataset folder
     def encode_all_patients(self) -> None:
-        patients : np.ndarray = self.method.get_folder_names(...) # first i will get the names of all patients
+        patients : np.ndarray = self.method.get_folder_names(get.datasets_folder) # first i will get the names of all patients
+
+        # first create a special folder for processed data
+        self.create_folder(get.datasets_folder, "processed")
 
         for patient in patients: # with a help of loop, i can touch each patient one by one
-            folder = self.create_folder(patient, ...) # it will create new folder for each patient one by one, the method will return set in order to make new destination for encoded data 
-            self.encode_patient(patient, folder[...]) # it will encode the patient and store it to the destination. 
+            self.create_folder(get.datasets_folder + "/" + "processed", patient) # it will create new folder for each patient one by one, the method will return set in order to make new destination for encoded data 
+            file_names = self.method.get_file_names(get.datasets_folder + "/raw/" + patient)
+            for file in file_names:
+                self.encode_patient(get.datasets_folder + "/raw/" + patient + "/" + file)
+            
