@@ -10,14 +10,13 @@ the model.
 # load packages
 import numpy as np
 import torch
-from methods import Methods
-import configs as get
+# from methods import Methods
+import model.configs as get
 
 # here everything will be tested, or run
 
-method = Methods()
+# method = Methods()
+from model.pipe.encoder import Encoder
 
-a = method.get_file_names("/Users/macbook/brain-tumor-3d-segmentation/model")
-
-for i in a:
-    print(i)
+encode = Encoder()
+a = encode.create_folder("/Users/macbook/brain-tumor-3d-segmentation/model/dataset", "azamat")
