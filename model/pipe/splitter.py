@@ -7,6 +7,7 @@ into train, validation and test folders - 80/10/10 respectively.
 """
 
 # load all packages and classes right here
+import pathlib
 import random
 import numpy as np
 
@@ -27,25 +28,36 @@ class Splitter:
 
     # this method will help me to move folder from a location to b destination
     def move(self, location : str, destination : str) -> None:
-        ...
+        source = pathlib.Path(location)
+        target = pathlib.Path(destination)
+
+        target.mkdir(parents=True, exist_ok=True) # create the destination folder first
+        source.rename(target / source.name) # move the folder with all its files inside
+
+    # following method will create a brand new folder for split data, with train, val and test inside
+    def create_split_folders(self) -> None:
+        for path in (get.train_path, get.validation_path, get.test_path):
+            pathlib.Path(path).mkdir(parents=True, exist_ok=True) # parents=True creates the data folder too
 
     # following method will help me to split actual train data
     def train_split(self, names : np.ndarray) -> None:
         for patient in names:
-            self.move(patient, ...)
+            self.move(get.processed_folder + "/" + patient, get.train_path)
 
     # following method will help me to split actual validation data
     def validation_split(self, names : np.ndarray) -> None:
         for patient in names:
-            self.move(patient, ...)
-    
+            self.move(get.processed_folder + "/" + patient, get.validation_path)
+
     # following method will help me to split actual test data
     def test_split(self, names : np.ndarray) -> None:
         for patient in names:
-            self.move(patient, ...)
+            self.move(get.processed_folder + "/" + patient, get.test_path)
 
     # following method will split the data to train validation and test according to 80/10/10
     def split(self) -> None:
+
+        self.create_split_folders()
 
         folder_names = self.shuffle_folders(self.method.get_folder_names(get.processed_folder)) # get folder names first
         total_data = len(folder_names) # get total number of patients
