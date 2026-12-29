@@ -183,3 +183,6 @@ weights/
 *.onnx
 *.pth
 .vscode
+dataset/
+*.npy
+*.nii.gz
